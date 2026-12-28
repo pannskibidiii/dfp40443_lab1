@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40443: Ujian API</title>
+</head>
+<body>
+    <h1>Ujian API</h1>
+    <button type="button" id="btnCheck">Semak Pelayan</button>
+    <p id="result">Belum disemak.</p>
+    <p id="debug"></p>
+
+    <script>
+        // Tak segerak: halaman tidak dimuat semula
+        document.getElementById('btnCheck').addEventListener('click', async function() {
+            const result = document.getElementById('result');
+            const debug = document.getElementById('debug');
+
+            try {
+                const response = await fetch('api_test.php');
+                const contentType = response.headers.get('content-type');
+                const data = await response.json();
+
+                result.textContent = `${data.message} PHP ${data.server.php}, ${data.time}`;
+                debug.textContent = `Kaedah: ${data.server.method} | Kod Status: ${response.status} | Content-Type: ${contentType} | .env Aktif: ${data.env_loaded ? 'Ya' : 'Tidak'}`;
+            } catch (error) {
+                result.textContent = 'Gagal. Semak Apache, jalankan composer require vlucas/phpdotenv, dan guna http://localhost/dfp40443_lab1/.';
+                debug.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
